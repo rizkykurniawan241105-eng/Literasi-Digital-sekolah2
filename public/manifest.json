@@ -1,24 +1,21 @@
 {
-  "name": "Literasi Digital SMAN 1 Salem",
-  "short_name": "Literasi",
+  "name": "LITERASI SMA NEGERI 1 SALEM",
+  "short_name": "LITERASI SMA 1",
   "description": "Platform Portal Literasi Digital Resmi SMA Negeri 1 Salem",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#2563eb",
   "background_color": "#ffffff",
-  "scope": "/",
-  "lang": "id",
+  "theme_color": "#2563eb",
   "icons": [
     {
       "src": "/icon.svg",
-      "sizes": "192x192 512x512 any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
       "src": "/favicon.svg",
-      "sizes": "48x48 72x72 96x96 128x128 256x256",
+      "sizes": "48x48",
       "type": "image/svg+xml"
     }
   ]
