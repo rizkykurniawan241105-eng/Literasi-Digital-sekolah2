@@ -5,32 +5,27 @@ import {
   GraduationCap, 
   Plus, 
   Trash2, 
-  Edit2, 
-  Edit3, 
+  Edit2,
+  Edit3,
   ShieldCheck, 
   CheckCircle2, 
   Save, 
-  AlertCircle, 
-  AlertTriangle, 
-  User, 
-  UserCog, 
-  LogOut, 
-  X, 
-  Check, 
-  Clock, 
-  Calendar, 
-  ToggleLeft, 
-  ToggleRight, 
-  Lock, 
-  Unlock, 
-  Info,
-  Database,
-  Sparkles,
-  RefreshCw,
-  BookOpen
+  AlertCircle,
+  AlertTriangle,
+  User,
+  UserCog,
+  LogOut,
+  X,
+  Check,
+  Clock,
+  Calendar,
+  ToggleLeft,
+  ToggleRight,
+  Lock,
+  Unlock,
+  Info
 } from 'lucide-react';
 import { AppSettings, UserProfile } from '../../types';
-import { seedInitialFirestoreData } from '../../utils/seedDatabase';
 
 interface SettingsTabProps {
   settings: AppSettings;
@@ -80,27 +75,6 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
   const [msg, setMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [scheduleMsg, setScheduleMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [classMsg, setClassMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  
-  // Database Seeding State
-  const [seedingLoading, setSeedingLoading] = useState(false);
-  const [seedMsg, setSeedMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-
-  const handleRunSeed = async (force: boolean = false) => {
-    setSeedingLoading(true);
-    setSeedMsg(null);
-    try {
-      const res = await seedInitialFirestoreData(force);
-      if (res.success) {
-        setSeedMsg({ type: 'success', text: res.message });
-      } else {
-        setSeedMsg({ type: 'error', text: res.message });
-      }
-    } catch (err: any) {
-      setSeedMsg({ type: 'error', text: `Terjadi kendala: ${err?.message || String(err)}` });
-    } finally {
-      setSeedingLoading(false);
-    }
-  };
 
   // Sync with Firestore settings whenever prop updates
   React.useEffect(() => {
@@ -908,86 +882,6 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saving ? 'Menyimpan ke Firestore...' : 'Simpan Seluruh Daftar Kelas ke Database'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* ================= CARD 4: INISIALISASI DATA AWAL (DATABASE SEEDING) ================= */}
-      <div className="bg-white rounded-3xl p-6 border border-indigo-100 shadow-sm space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-indigo-100">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-indigo-50 text-indigo-700 rounded-xl">
-              <Database className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-extrabold text-sm text-slate-800">Inisialisasi Data Awal (Seed Database)</h3>
-              <p className="text-[11px] text-slate-500 font-medium">
-                Otomatisasi pengisian koleksi buku sekolah, daftar kelas, dan jadwal literasi ke Firebase
-              </p>
-            </div>
-          </div>
-          <span className="px-2.5 py-1 bg-indigo-100 text-indigo-800 text-[10px] font-black rounded-lg uppercase tracking-wider flex items-center gap-1">
-            <Sparkles className="w-3 h-3" />
-            Auto-Seed
-          </span>
-        </div>
-
-        <div className="p-4 bg-indigo-50/70 border border-indigo-200 rounded-2xl space-y-3">
-          <p className="text-xs text-indigo-950 leading-relaxed">
-            Fitur ini memastikan proyek Firebase baru Anda langsung memiliki data lengkap tanpa perlu input satu per satu secara manual:
-          </p>
-          <ul className="text-xs text-indigo-900 space-y-1.5 list-disc list-inside font-medium">
-            <li><strong>10 Koleksi Buku Digital Terkurasi</strong> (Laskar Pelangi, Filosofi Teras, Negeri 5 Menara, Bumi Manusia, Atomic Habits, dsb.)</li>
-            <li><strong>18 Kelas Standar SMA</strong> (X-1 s/d X-6, XI-1 s/d XI-6, XII-1 s/d XII-6)</li>
-            <li><strong>Jadwal Pembiasaan Literasi</strong> (Senin - Jumat, 07:00 - 08:00)</li>
-            <li><strong>Whitelist Super Admin</strong> (<code className="bg-indigo-100 px-1 py-0.5 rounded text-[11px]">rizkykurniawan241105@gmail.com</code>)</li>
-          </ul>
-        </div>
-
-        {seedMsg && (
-          <div
-            className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-              seedMsg.type === 'success'
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                : 'bg-red-50 text-red-800 border border-red-200'
-            }`}
-          >
-            {seedMsg.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            ) : (
-              <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
-            )}
-            <span>{seedMsg.text}</span>
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button
-            type="button"
-            onClick={() => handleRunSeed(false)}
-            disabled={seedingLoading}
-            className="py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs font-extrabold rounded-2xl transition-all shadow-md shadow-indigo-900/10 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-          >
-            {seedingLoading ? (
-              <RefreshCw className="w-4 h-4 animate-spin" />
-            ) : (
-              <BookOpen className="w-4 h-4" />
-            )}
-            <span>{seedingLoading ? 'Memproses Data...' : 'Isi Data yang Belum Ada (Aman)'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm('Apakah Anda yakin ingin memuat ulang seluruh data buku dan pengaturan bawaan ke Firestore?')) {
-                handleRunSeed(true);
-              }
-            }}
-            disabled={seedingLoading}
-            className="py-3 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-extrabold rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-          >
-            <RefreshCw className="w-4 h-4 text-indigo-600" />
-            <span>Timpa / Muat Ulang Semua Data Bawaan</span>
           </button>
         </div>
       </div>

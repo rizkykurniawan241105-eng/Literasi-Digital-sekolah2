@@ -28,8 +28,6 @@ import config from '../../firebase-applet-config.json';
 import { UserProfile, Book, ReadingReport } from '../types';
 import { DEFAULT_CLASSES } from '../data/schoolConstants';
 
-export const firebaseConfig = config;
-
 // Mute verbose transient network warnings from Firestore internal logs
 setLogLevel('error');
 
@@ -38,7 +36,7 @@ const app = getApps().length === 0 ? initializeApp(config) : getApp();
 
 export const db = initializeFirestore(app, {
   experimentalAutoDetectLongPolling: true,
-}, (config as Record<string, any>).firestoreDatabaseId || undefined);
+}, config.firestoreDatabaseId || undefined);
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
@@ -51,12 +49,8 @@ export const signInWithGoogle = async () => {
     });
     const result = await signInWithPopup(auth, googleProvider);
     return result.user;
-  } catch (error: any) {
-    if (error?.code !== 'auth/popup-closed-by-user' && error?.code !== 'auth/unauthorized-domain') {
-      console.error('Google Sign-In Error:', error);
-    } else {
-      console.warn('Google Sign-In Notice:', error?.code || error?.message);
-    }
+  } catch (error) {
+    console.error('Google Sign-In Error:', error);
     throw error;
   }
 };

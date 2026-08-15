@@ -1,9 +1,12 @@
 {
-  "apiKey": "AIzaSyDpxTHpsbs4SZ94X0DcoQYiwY9ZBJH8wxY",
-  "authDomain": "literasi-sman1-salem.firebaseapp.com",
-  "projectId": "literasi-sman1-salem",
-  "storageBucket": "literasi-sman1-salem.firebasestorage.app",
-  "messagingSenderId": "904047554432",
-  "appId": "1:904047554432:web:b4bc4f4908d7def6931b65",
-  "measurementId": "G-KSELP6JCWJ"
+  "projectId": "intense-strata-lf6jr",
+  "appId": "1:973671416228:web:fcbe9c06220605de0bc131",
+  "apiKey": "AIzaSyDb1clbbUue1XBoPL3hgFidUNGpxyRcKKQ",
+  "authDomain": "intense-strata-lf6jr.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-literasidigitals-9748a219-1d21-45ba-9663-02c22074c115",
+  "storageBucket": "intense-strata-lf6jr.firebasestorage.app",
+  "messagingSenderId": "973671416228",
+  "measurementId": "",
+  "oAuthClientId": "973671416228-bqb9gi033on1ecrdqu9bmnedq1pq8e9f.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
 }
