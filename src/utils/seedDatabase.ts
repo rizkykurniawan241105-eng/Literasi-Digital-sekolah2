@@ -61,7 +61,7 @@ export async function seedInitialFirestoreData(force: boolean = false): Promise<
   };
 
   try {
-    // 1. Inisialisasi Koleksi Buku (books)
+    // 1. Inisialisasi Koleksi Buku ('books' dan 'buku')
     const booksSnap = await getDocs(collection(db, 'books'));
     if (booksSnap.empty || force) {
       for (const book of INITIAL_SEED_BOOKS) {
@@ -72,6 +72,19 @@ export async function seedInitialFirestoreData(force: boolean = false): Promise<
           isPublished: true,
         });
         result.booksSeeded++;
+      }
+    }
+
+    // Juga pastikan koleksi 'buku' terisi jika Bahasa Indonesia digunakan
+    const bukuSnap = await getDocs(collection(db, 'buku'));
+    if (bukuSnap.empty || force) {
+      for (const book of INITIAL_SEED_BOOKS) {
+        await addDoc(collection(db, 'buku'), {
+          ...book,
+          createdAt: new Date().toISOString(),
+          status: 'published',
+          isPublished: true,
+        });
       }
     }
 
@@ -135,11 +148,20 @@ export async function seedInitialFirestoreData(force: boolean = false): Promise<
     result.message = `Inisialisasi berhasil: ${result.booksSeeded} buku ditambahkan, kelas & jadwal aktif dikonfigurasi.`;
     return result;
   } catch (err: any) {
-    console.error('Error saat seeding database Firebase:', err);
+    const errorMsg = err?.message || String(err);
+    if (errorMsg.includes('permission') || errorMsg.includes('PERMISSION_DENIED')) {
+      console.warn('Inisialisasi Firestore dilewati atau belum memiliki izin write. Pastikan Aturan Keamanan Firestore di Firebase Console diizinkan (allow read, write: if true;).');
+      return {
+        ...result,
+        success: false,
+        message: 'Akses Firestore terbatas. Pastikan Firestore Rules di Firebase Console sudah diizinkan.',
+      };
+    }
+    console.warn('Peringatan saat seeding database Firebase:', errorMsg);
     return {
       ...result,
       success: false,
-      message: `Gagal inisialisasi: ${err?.message || String(err)}`,
+      message: `Gagal inisialisasi: ${errorMsg}`,
     };
   }
 }

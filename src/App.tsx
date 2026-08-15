@@ -52,6 +52,7 @@ import {
 
 import { UserProfile, Book, ReadingReport, AppSettings, UserRole, AdminWhitelistEntry } from './types';
 import { INITIAL_SEED_BOOKS } from './data/seedBooks';
+import { seedInitialFirestoreData } from './utils/seedDatabase';
 import { getReportLocalDate } from './utils/pointsAndSchedule';
 
 // Student Tabs
@@ -316,6 +317,13 @@ export default function App() {
       }
     };
   }, [appSettings.adminEmails, adminWhitelistDocs]);
+
+  // Auto-seed initial database collections (books, app_settings, school_settings, admin_whitelists) if empty
+  useEffect(() => {
+    seedInitialFirestoreData(false).catch((err) => {
+      console.warn('Auto seed initial firestore data warning:', err);
+    });
+  }, []);
 
   // 2. Real-time Firestore Subscriptions for Books, Reports, and Settings
   useEffect(() => {
