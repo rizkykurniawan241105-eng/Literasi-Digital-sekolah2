@@ -28,6 +28,8 @@ import config from '../../firebase-applet-config.json';
 import { UserProfile, Book, ReadingReport } from '../types';
 import { DEFAULT_CLASSES } from '../data/schoolConstants';
 
+export const firebaseConfig = config;
+
 // Mute verbose transient network warnings from Firestore internal logs
 setLogLevel('error');
 
@@ -36,7 +38,7 @@ const app = getApps().length === 0 ? initializeApp(config) : getApp();
 
 export const db = initializeFirestore(app, {
   experimentalAutoDetectLongPolling: true,
-}, config.firestoreDatabaseId || undefined);
+}, (config as Record<string, any>).firestoreDatabaseId || undefined);
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
