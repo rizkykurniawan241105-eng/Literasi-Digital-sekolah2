@@ -51,8 +51,12 @@ export const signInWithGoogle = async () => {
     });
     const result = await signInWithPopup(auth, googleProvider);
     return result.user;
-  } catch (error) {
-    console.error('Google Sign-In Error:', error);
+  } catch (error: any) {
+    if (error?.code !== 'auth/popup-closed-by-user' && error?.code !== 'auth/unauthorized-domain') {
+      console.error('Google Sign-In Error:', error);
+    } else {
+      console.warn('Google Sign-In Notice:', error?.code || error?.message);
+    }
     throw error;
   }
 };
